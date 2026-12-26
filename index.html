@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="pa-Deva">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7546a5">
+<title>प्रीत दा खर्चा-पाणी ❤️</title>
+
+<style>
+:root {
+  --purple: #7546a5;
+  --pink: #c86ba1;
+  --green: #16865b;
+  --red: #d84b60;
+  --bg: #f5f0fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #33263e;
+  font-family: system-ui, sans-serif;
+}
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 14px;
+}
+header {
+  background: linear-gradient(135deg,#6740a5,#c66ba6);
+  padding: 30px 12px;
+  border-radius: 24px;
+  color: white;
+  text-align: center;
+  margin-bottom: 16px;
+}
+header h1 {
+  font-size: 27px;
+  margin: 0;
+}
+header p {
+  margin: 8px 0 0;
+  opacity: .9;
+}
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 20px #46265e0c;
+}
+h2 {
+  color: var(--purple);
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin: 9px 0 6px;
+}
+input, select {
+  width: 100%;
+  border: 1px solid #e1d6ec;
+  background: #fcfaff;
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 16px;
+  color: #33263e;
+}
+input:focus, select:focus {
+  outline: 2px solid #b69bd5;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.stat {
+  background: white;
+  border-radius: 16px;
+  padding: 16px 8px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.stat small {
+  color: #80748b;
+}
+.stat strong {
+  display: block;
+  font-size: 23px;
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.green { color: var(--green); }
+.red { color: var(--red); }
+.purple { color: var(--purple); }
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: var(--purple);
+  color: white;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 15px;
+  cursor: pointer;
+}
+.progress {
+  height: 15px;
+  border-radius: 20px;
+  background: #eee6f5;
+  overflow: hidden;
+}
+#bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#7546a5,#d980b2);
+  transition: width .3s;
+}
+.record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+}
+.record small {
+  color: #80748b;
+}
+.del {
+  width: auto;
+  padding: 8px 12px;
+  background: #fff0f2;
+  color: var(--red);
+  margin: 0;
+}
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+}
+.note {
+  background: #f6eefb;
+  color: var(--purple);
+  border-radius: 12px;
+  padding: 13px;
+  text-align: center;
+  margin-top: 12px;
+}
+footer {
+  text-align: center;
+  padding: 20px 5px;
+  font-size: 13px;
+  color: #887493;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+  <h1>प्रीत दा खर्चा-पाणी ❤️</h1>
+  <p>साडे सोहणे घर दा हिसाब-किताब</p>
+</header>
+
+<section class="card">
+  <label for="month">किहड़े महीने दा हिसाब वेखणा ऐ?</label>
+  <input type="month" id="month">
+</section>
+
+<div class="grid">
+  <div class="stat">
+    <small>महीने दी कमाई</small>
+    <strong class="green" id="incomeTotal">₹22,000</strong>
+  </div>
+  <div class="stat">
+    <small>कुल खर्चा</small>
+    <strong class="red" id="expenseTotal">₹0</strong>
+  </div>
+  <div class="stat">
+    <small>रोज़ दा कुल खर्चा</small>
+    <strong class="purple" id="dailyTotal">₹0</strong>
+  </div>
+  <div class="stat">
+    <small>बचे होए पैसे</small>
+    <strong class="green" id="balance">₹22,000</strong>
+  </div>
+</div>
+
+<section class="card">
+  <h2>📊 बजट दा हाल</h2>
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+  <p id="percent">0% पैसे खर्च होए</p>
+  <div class="note" id="message"></div>
+</section>
+
+<section class="card">
+  <h2>💰 कमाई दा हिसाब</h2>
+
+  <label>पक्की महीने दी कमाई</label>
+  <input type="number" id="salary"
+         min="0" step="0.01" value="22000">
+
+  <label>होर कमाई</label>
+  <input type="number" id="otherIncome"
+         min="0" step="0.01" placeholder="₹ किन्ने पैसे आए?">
+</section>
+
+<section class="card">
+  <h2>🥛 रोज़ दा खर्चा</h2>
+
+  <label>किहड़ी तारीख दा खर्चा ऐ?</label>
+  <input type="date" id="date">
+
+  <label>दुद्ध दा खर्चा</label>
+  <input type="number" id="milk"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>सब्ज़ी-भाजी</label>
+  <input type="number" id="vegetable"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>होर निक्का-मोटा खर्चा</label>
+  <input type="number" id="dailyOther"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <button onclick="addDaily()">
+    रोज़ दा हिसाब सांभ लो ❤️
+  </button>
+</section>
+
+<section class="card">
+  <h2>🏠 महीने दा घर खर्चा</h2>
+
+  <label>घर दा राशन-पाणी</label>
+  <input type="number" id="grocery"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>घर दा किराया</label>
+  <input type="number" id="rent"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>बिजली दा बिल</label>
+  <input type="number" id="electricity"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>गैस ते पाणी दा खर्चा</label>
+  <input type="number" id="gas"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>फोन ते इंटरनेट</label>
+  <input type="number" id="phone"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>प्रीत दा अपना खर्चा 🤭</label>
+  <input type="number" id="personal"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>होर घर दे खर्चे</label>
+  <input type="number" id="monthlyOther"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+</section>
+
+<section class="card">
+  <h2>🏦 लोन ते किस्तां</h2>
+
+  <label>लोन दी महीने वाली किस्त</label>
+  <input type="number" id="loan"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+
+  <label>होर किस्तां</label>
+  <input type="number" id="otherLoan"
+         min="0" step="0.01" placeholder="₹ रकम लिखो">
+</section>
+
+<section class="card">
+  <h2>📋 सारे महीने दा हिसाब</h2>
+
+  <div class="line">
+    <span>कुल कमाई</span>
+    <b id="sumIncome" class="green"></b>
+  </div>
+
+  <div class="line">
+    <span>दुद्ध दा कुल खर्चा</span>
+    <b id="sumMilk"></b>
+  </div>
+
+  <div class="line">
+    <span>सब्ज़ी-भाजी दा खर्चा</span>
+    <b id="sumVeg"></b>
+  </div>
+
+  <div class="line">
+    <span>होर रोज़ दे खर्चे</span>
+    <b id="sumDailyOther"></b>
+  </div>
+
+  <div class="line">
+    <span>महीने दा घर खर्चा</span>
+    <b id="sumMonthly"></b>
+  </div>
+
+  <div class="line">
+    <span>लोन ते किस्तां</span>
+    <b id="sumLoan"></b>
+  </div>
+
+  <hr>
+
+  <div class="line">
+    <b>कुल खर्चा</b>
+    <b id="sumExpense" class="red"></b>
+  </div>
+
+  <div class="line">
+    <b>कुल बचत</b>
+    <b id="sumBalance" class="green"></b>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📅 रोज़ दे खर्चे दा रिकॉर्ड</h2>
+  <div id="history"></div>
+
+  <button onclick="downloadCSV()">
+    📥 महीने दा हिसाब डाउनलोड करो
+  </button>
+</section>
+
+<footer>
+  कृष्णा वल्लों प्रीत महाराणी लई ❤️
+  <br><br>
+  नी प्रीतिए, पैसे बचा के रखीं!
+  <br>
+  सेठ ने बड़ी मेहनत नाल कमाए ने 😂
+</footer>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const monthlyFields = [
+  "salary", "otherIncome", "grocery", "rent",
+  "electricity", "gas", "phone", "personal",
+  "monthlyOther", "loan", "otherLoan"
+];
+
+const homeFields = [
+  "grocery", "rent", "electricity", "gas",
+  "phone", "personal", "monthlyOther"
+];
+
+const dailyFields = [
+  "milk", "vegetable", "dailyOther"
+];
+
+const storageKey = "preet_budget_v1";
+
+let database = {};
+
+try {
+  database = JSON.parse(
+    localStorage.getItem(storageKey) || "{}"
+  ) || {};
+} catch(e) {
+  database = {};
+}
+
+function today() {
+  const d = new Date();
+  return d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0");
+}
+
+$("month").value = today().slice(0,7);
+$("date").value = today();
+
+function getMonth() {
+  return $("month").value;
+}
+
+function currentData() {
+  const m = getMonth();
+
+  if (!database[m]) {
+    database[m] = {
+      fields: {salary: "22000"},
+      records: []
+    };
+  }
+
+  return database[m];
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      storageKey, JSON.stringify(database)
+    );
+  } catch(e) {
+    alert("हिसाब फोन विच सेव नहीं हो सक्या जी।");
+  }
+}
+
+function number(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+function val(id) {
+  return number($(id).value);
+}
+
+function rupee(n) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(n);
+}
+
+function loadMonth() {
+  const data = currentData();
+
+  monthlyFields.forEach(id => {
+    $(id).value = data.fields[id] ??
+      (id === "salary" ? "22000" : "");
+  });
+
+  $("date").value =
+    getMonth() === today().slice(0,7)
+      ? today()
+      : getMonth() + "-01";
+
+  dailyFields.forEach(id => $(id).value = "");
+
+  calculate();
+}
+
+function saveFields() {
+  const data = currentData();
+
+  monthlyFields.forEach(id => {
+    if ($(id).value !== "" && !$(id).checkValidity()) {
+      $(id).value = "";
+    }
+    data.fields[id] = $(id).value;
+  });
+
+  save();
+  calculate();
+}
+
+monthlyFields.forEach(id => {
+  $(id).addEventListener("input", saveFields);
+});
+
+$("month").addEventListener("change", () => {
+  if (!$("month").value) {
+    $("month").value = today().slice(0,7);
+  }
+  loadMonth();
+});
+
+function addDaily() {
+  const date = $("date").value;
+
+  if (!date) {
+    alert("पहिलां तारीख लिखो जी!");
+    return;
+  }
+
+  if (date.slice(0,7) !== getMonth()) {
+    alert("तारीख चुने होए महीने दी होणी चाहीदी ऐ।");
+    return;
+  }
+
+  if (dailyFields.some(id => !$(id).checkValidity())) {
+    alert("सही रकम लिखो जी!");
+    return;
+  }
+
+  const milk = val("milk");
+  const vegetable = val("vegetable");
+  const other = val("dailyOther");
+
+  if (milk + vegetable + other <= 0) {
+    alert("किन्ने पैसे लगे जी? ओह तां लिखो! 🤭");
+    return;
+  }
+
+  currentData().records.push({
+    id: Date.now().toString() +
+        Math.random().toString(36).slice(2),
+    date,
+    milk,
+    vegetable,
+    other
+  });
+
+  dailyFields.forEach(id => $(id).value = "");
+
+  save();
+  calculate();
+
+  alert("हिसाब सांभ लिया जी! ❤️");
+}
+
+function removeRecord(id) {
+  if (!confirm("एह खर्चा हटाणा ऐ जी?")) return;
+
+  const data = currentData();
+
+  data.records = data.records.filter(
+    record => record.id !== id
+  );
+
+  save();
+  calculate();
+}
+
+function totals() {
+  const records = currentData().records;
+
+  const milk = records.reduce(
+    (sum,r) => sum + number(r.milk), 0
+  );
+
+  const veg = records.reduce(
+    (sum,r) => sum + number(r.vegetable), 0
+  );
+
+  const other = records.reduce(
+    (sum,r) => sum + number(r.other), 0
+  );
+
+  const daily = milk + veg + other;
+
+  const monthly = homeFields.reduce(
+    (sum,id) => sum + val(id), 0
+  );
+
+  const loan = val("loan") + val("otherLoan");
+
+  const income = val("salary") + val("otherIncome");
+
+  const expense = daily + monthly + loan;
+
+  return {
+    milk, veg, other, daily, monthly, loan,
+    income, expense, balance: income - expense
+  };
+}
+
+function calculate() {
+  const t = totals();
+
+  const values = {
+    incomeTotal: t.income,
+    expenseTotal: t.expense,
+    dailyTotal: t.daily,
+    balance: t.balance,
+    sumIncome: t.income,
+    sumMilk: t.milk,
+    sumVeg: t.veg,
+    sumDailyOther: t.other,
+    sumMonthly: t.monthly,
+    sumLoan: t.loan,
+    sumExpense: t.expense,
+    sumBalance: t.balance
+  };
+
+  Object.entries(values).forEach(([id,value]) => {
+    $(id).textContent = rupee(value);
+  });
+
+  ["balance","sumBalance"].forEach(id => {
+    $(id).className = t.balance < 0 ? "red" : "green";
+  });
+
+  const percent = t.income > 0
+    ? t.expense / t.income * 100
+    : t.expense > 0 ? 100 : 0;
+
+  $("bar").style.width =
+    Math.min(percent,100) + "%";
+
+  $("bar").style.background =
+    t.balance < 0 ? "#d84b60" : "";
+
+  $("percent").textContent =
+    t.income === 0 && t.expense > 0
+      ? "कमाई दी रकम वी लिखो जी!"
+      : percent.toFixed(1) + "% पैसे खर्च होए";
+
+  $("message").textContent =
+    t.balance < 0
+    ? "नी महाराणी साहिबा, हत्थ थोड़ा घुट के रखो! 😂"
+    : t.income === 0
+    ? "पहिलां कमाई दा हिसाब लिखो जी।"
+    : percent >= 80
+    ? "नी प्रीतिए, पैसे मुक्कण आले ने! 🤭"
+    : t.expense === 0
+    ? "चलो जी, अज्ज तो हिसाब रखणा शुरू करिए!"
+    : "वाह नी प्रीतिए, सोहणा हिसाब रखदी ऐं! ❤️";
+
+  renderHistory();
+}
+
+function renderHistory() {
+  const records = [...currentData().records]
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  const history = $("history");
+  history.replaceChildren();
+
+  if (!records.length) {
+    history.textContent =
+      "हजे कोई खर्चा नहीं लिख्या जी।";
+    return;
+  }
+
+  records.forEach(r => {
+    const row = document.createElement("div");
+    row.className = "record";
+
+    const info = document.createElement("div");
+
+    const date = document.createElement("b");
+    date.textContent = r.date
+      .split("-").reverse().join("/");
+
+    const details = document.createElement("small");
+    details.textContent =
+      "दुद्ध " + rupee(r.milk) +
+      " | सब्ज़ी " + rupee(r.vegetable) +
+      " | होर " + rupee(r.other);
+
+    info.append(date, document.createElement("br"), details);
+
+    const amount = document.createElement("b");
+    amount.textContent = rupee(
+      number(r.milk) + number(r.vegetable) +
+      number(r.other)
+    );
+
+    const button = document.createElement("button");
+    button.className = "del";
+    button.textContent = "हटाओ";
+    button.onclick = () => removeRecord(r.id);
+
+    row.append(info,amount,button);
+    history.append(row);
+  });
+}
+
+function downloadCSV() {
+  const t = totals();
+
+  const rows = [
+    ["प्रीत दा खर्चा-पाणी",getMonth()],
+    ["कमाई",t.income],
+    ["कुल खर्चा",t.expense],
+    ["बचत",t.balance],
+    [],
+    ["महीने दा हिसाब","रकम INR"],
+    ["पक्की कमाई",val("salary")],
+    ["होर कमाई",val("otherIncome")],
+    ["राशन",val("grocery")],
+    ["किराया",val("rent")],
+    ["बिजली",val("electricity")],
+    ["गैस ते पाणी",val("gas")],
+    ["फोन ते इंटरनेट",val("phone")],
+    ["पर्सनल",val("personal")],
+    ["होर खर्चे",val("monthlyOther")],
+    ["लोन",val("loan")],
+    ["होर किस्तां",val("otherLoan")],
+    [],
+    ["तारीख","दुद्ध","सब्ज़ी","होर","कुल"]
+  ];
+
+  currentData().records.forEach(r => {
+    rows.push([
+      r.date,r.milk,r.vegetable,r.other,
+      number(r.milk) + number(r.vegetable) +
+      number(r.other)
+    ]);
+  });
+
+  const csv = "\uFEFF" + rows.map(
+    row => row.map(v =>
+      '"' + String(v).replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\n");
+
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Preet-Budget-" + getMonth() + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+loadMonth();
+</script>
+</body>
+</html>
